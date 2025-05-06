@@ -96,7 +96,7 @@ namespace MiniBanking
         if (savings)
         {
             std::cout << "1. Savings Account: " << savings->getAccountID() << "\n";
-            std::cout << "   Balance: \xC2\xA5" << savings->getBalance() << "\n\n"; // Yen symbol UTF-8
+            std::cout << "   Balance:  ¥" << savings->getBalance() << "\n\n"; // Yen symbol UTF-8
         }
         else
         {
@@ -106,7 +106,7 @@ namespace MiniBanking
         if (checking)
         {
             std::cout << "2. Checking Account: " << checking->getAccountID() << "\n";
-            std::cout << "   Balance: \xC2\xA5" << checking->getBalance() << "\n\n";
+            std::cout << "   Balance:  ¥" << checking->getBalance() << "\n\n";
         }
         else
         {
@@ -127,7 +127,7 @@ namespace MiniBanking
                   << " (" << account.getAccountType() << ") =====\n";
         std::cout << "Account holder: " << account.getOwnerName() << "\n";
         std::cout << std::fixed << std::setprecision(2);
-        std::cout << "Balance: \xC2\xA5" << account.getBalance() << "\n\n";
+        std::cout << "Balance:  ¥" << account.getBalance() << "\n\n";
 
         std::cout << "Options:\n";
         // Only show Deposit/Withdraw for Checking Accounts
@@ -522,7 +522,7 @@ namespace MiniBanking
             {
                 std::cout << count++ << ". ID: " << acc->getAccountID()
                           << "  |  Owner: " << acc->getOwnerName()
-                          << "  |  Balance: \xC2\xA5" << acc->getBalance() << "\n";
+                          << "  |  Balance:  ¥" << acc->getBalance() << "\n";
             }
         }
 
@@ -539,7 +539,7 @@ namespace MiniBanking
             {
                 std::cout << count++ << ". ID: " << acc->getAccountID()
                           << "  |  Owner: " << acc->getOwnerName()
-                          << "  |  Balance: \xC2\xA5" << acc->getBalance() << "\n";
+                          << "  |  Balance:  ¥" << acc->getBalance() << "\n";
             }
         }
 
@@ -547,7 +547,7 @@ namespace MiniBanking
         std::cout << "Total Accounts: " << accounts_.size() << "\n";
         std::cout << "Total Customers: " << customers_.size() << "\n";
         std::cout << std::fixed << std::setprecision(2);
-        std::cout << "Total Balance: \xC2\xA5" << totalBalance << "\n";
+        std::cout << "Total Balance:  ¥" << totalBalance << "\n";
     }
     void BankSystem::handleGenerateGlobalReport() const
     {
@@ -606,7 +606,7 @@ namespace MiniBanking
                 std::cout << "ID: " << tx.getID()
                           << " | Time: " << std::put_time(std::localtime(&tx_time_t), "%Y-%m-%d %H:%M:%S")
                           << " | Type: " << transactionTypeToString(tx.getType())
-                          << " | Amount: \xC2\xA5" << tx.getAmount();
+                          << " | Amount:  ¥" << tx.getAmount();
                 if (!tx.getSourceAccountID().empty())
                     std::cout << " | From: " << tx.getSourceAccountID();
                 if (!tx.getDestinationAccountID().empty())
@@ -653,7 +653,7 @@ namespace MiniBanking
         clearScreen();
         std::cout << "===== Deposit to Account: " << checkingAcc->getAccountID() << " =====\n";
         std::cout << std::fixed << std::setprecision(2);
-        std::cout << "Current Balance: \xC2\xA5" << checkingAcc->getBalance() << "\n\n";
+        std::cout << "Current Balance:  ¥" << checkingAcc->getBalance() << "\n\n";
 
         double amount = promptForDouble("Enter amount to deposit:");
         std::string note = promptForString("Add note (optional):");
@@ -671,7 +671,7 @@ namespace MiniBanking
             const std::string &lastTransID = transactions_.back().getID();
 
             std::cout << "\nDeposit successful!\n";
-            std::cout << "New balance: \xC2\xA5" << checkingAcc->getBalance() << "\n";
+            std::cout << "New balance:  ¥" << checkingAcc->getBalance() << "\n";
             std::cout << "Transaction ID: " << lastTransID << " has been recorded.\n";
         }
         else
@@ -693,7 +693,7 @@ namespace MiniBanking
         clearScreen();
         std::cout << "===== Withdraw from Account: " << checkingAcc->getAccountID() << " =====\n";
         std::cout << std::fixed << std::setprecision(2);
-        std::cout << "Current Balance: \xC2\xA5" << checkingAcc->getBalance() << "\n\n";
+        std::cout << "Current Balance:  ¥" << checkingAcc->getBalance() << "\n\n";
 
         double amount = promptForDouble("Enter amount to withdraw:");
         std::string note = promptForString("Add note (optional):");
@@ -710,7 +710,7 @@ namespace MiniBanking
             const std::string &lastTransID = transactions_.back().getID();
 
             std::cout << "\nWithdrawal successful!\n";
-            std::cout << "New balance: \xC2\xA5" << checkingAcc->getBalance() << "\n";
+            std::cout << "New balance:  ¥" << checkingAcc->getBalance() << "\n";
             std::cout << "Transaction ID: " << lastTransID << " has been recorded.\n";
         }
         else
@@ -724,7 +724,7 @@ namespace MiniBanking
         clearScreen();
         std::cout << "===== Transfer from Account: " << sourceAccount->getAccountID() << " =====\n";
         std::cout << std::fixed << std::setprecision(2);
-        std::cout << "Current Balance: \xC2\xA5" << sourceAccount->getBalance() << "\n\n";
+        std::cout << "Current Balance:  ¥" << sourceAccount->getBalance() << "\n\n";
 
         std::string destID = promptForString("Enter destination account ID:");
         double amount = promptForDouble("Enter amount to transfer:");
@@ -768,7 +768,7 @@ namespace MiniBanking
                 const std::string &lastTransID = transactions_.back().getID();
 
                 std::cout << "\nTransfer successful!\n";
-                std::cout << "New balance: \xC2\xA5" << sourceAccount->getBalance() << "\n";
+                std::cout << "New balance:  ¥" << sourceAccount->getBalance() << "\n";
                 std::cout << "Transaction ID: " << lastTransID << " has been recorded.\n";
             }
             else
@@ -815,7 +815,7 @@ namespace MiniBanking
                 std::cout << "ID: " << tx.getID()
                           << " | Time: " << std::put_time(std::localtime(&tx_time_t), "%Y-%m-%d %H:%M:%S")
                           << " | Type: " << transactionTypeToString(tx.getType())
-                          << " | Amount: \xC2\xA5" << tx.getAmount();
+                          << " | Amount:  ¥" << tx.getAmount();
                 if (tx.getType() == TransactionType::TRANSFER)
                 {
                     if (tx.getSourceAccountID() == account.getAccountID())

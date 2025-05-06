@@ -42,7 +42,7 @@ namespace MiniBanking
                 reportFile << "ID: " << tx.getID()
                            << " | Time: " << Utils::formatTimestamp(tx.getTimestamp())
                            << " | Type: " << transactionTypeToString(tx.getType())
-                           << " | Amount: \xC2\xA5" << tx.getAmount(); // Yen Symbol UTF-8
+                           << " | Amount:  ¥" << tx.getAmount(); // Yen Symbol UTF-8
 
                 // Add From/To details based on type
                 if (tx.getType() == TransactionType::DEPOSIT)
