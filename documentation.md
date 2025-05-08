@@ -1,5 +1,3 @@
-Okay, here is the detailed documentation based strictly on the provided C++ code snippets for your Mini Banking System.
-
 ## Mini Banking System Documentation
 
 This document describes the classes, their attributes, and methods for the Mini Banking System, a console-based application developed in C++ simulating basic banking operations.
