@@ -10,6 +10,7 @@ int main()
 {
     try
     {
+        std::cout << "¥";
         // 1. 创建 BankSystem 类的一个实例
         MiniBanking::BankSystem bankSystem;
 
