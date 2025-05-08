@@ -1,5 +1,0 @@
-===== Customer Transaction Report: eloise (2025-05-06 18:06:28) =====
-
-ID: T001 | Time: 2025-05-06 18:04:51 | Type: Deposit | Amount:  ¥1000.00 | To: 6222-5235-3197-3909 | Note: hi
-
-===== End of Report =====

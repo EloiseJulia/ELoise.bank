@@ -1,0 +1,6 @@
+===== Global Transaction Report (2025-05-08 14:22:04) =====
+
+ID: T001 | Time: 2025-05-08 14:20:20 | Type: Deposit | Amount:  ¥1000.00 | To: 6222-9079-9033-2509 | Note: first deposit
+ID: T002 | Time: 2025-05-08 14:21:00 | Type: Transfer | Amount:  ¥600.00 | From: 6222-9079-9033-2509 | To: 6221-1478-5082-8707 | Note: a gift 
+
+===== End of Report =====
