@@ -1,14 +1,14 @@
 #include "../../include/core/BankAccount.h"
 
-#include <stdexcept> // For std::invalid_argument, std::logic_error
-#include <limits>    // For checking double validity if needed
+#include <stdexcept>
+#include <limits>
 
 namespace MiniBanking
 {
 
     // --- Constructor ---
     BankAccount::BankAccount(std::string accountID, std::string ownerName, double initialBalance)
-        : accountID_(std::move(accountID)), // Use std::move for efficiency if IDs/names can be large
+        : accountID_(std::move(accountID)),
           ownerName_(std::move(ownerName)),
           balance_(initialBalance)
     {
@@ -16,7 +16,6 @@ namespace MiniBanking
         {
             throw std::invalid_argument("Initial balance cannot be negative.");
         }
-        // Optional: Check if accountID is empty? Depends on generation logic.
         if (accountID_.empty())
         {
             throw std::invalid_argument("Account ID cannot be empty.");
@@ -48,7 +47,6 @@ namespace MiniBanking
     {
         if (amount <= 0.0)
         {
-            // Or throw std::invalid_argument("Decrease amount must be positive.");
             return false; // Cannot decrease by non-positive amount
         }
         if (balance_ >= amount)
@@ -63,13 +61,9 @@ namespace MiniBanking
     {
         if (amount <= 0.0)
         {
-            // Or throw std::invalid_argument("Increase amount must be positive.");
             return; // Cannot increase by non-positive amount
         }
-        // Optional: Check for potential overflow if dealing with very large numbers
-        // if (balance_ > std::numeric_limits<double>::max() - amount) {
-        //     throw std::overflow_error("Balance overflow during increase.");
-        // }
+
         balance_ += amount;
     }
 
@@ -104,4 +98,4 @@ namespace MiniBanking
         return true;
     }
 
-} // namespace MiniBanking
+}

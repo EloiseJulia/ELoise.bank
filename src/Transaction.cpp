@@ -1,5 +1,5 @@
 #include "../include/core/Transaction.h"
-#include <utility> // For std::move
+#include <utility>
 
 namespace MiniBanking
 {
@@ -72,4 +72,4 @@ namespace MiniBanking
         }
     }
 
-} // namespace MiniBanking
+}

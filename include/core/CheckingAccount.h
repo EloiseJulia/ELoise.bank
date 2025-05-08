@@ -1,7 +1,7 @@
 #ifndef CHECKING_ACCOUNT_H
 #define CHECKING_ACCOUNT_H
 
-#include "BankAccount.h" // Include the base class header
+#include "BankAccount.h"
 #include <string>
 
 namespace MiniBanking
@@ -67,6 +67,6 @@ namespace MiniBanking
         CheckingAccount &operator=(CheckingAccount &&) = default;
     };
 
-} // namespace MiniBanking
+}
 
-#endif // CHECKING_ACCOUNT_H
+#endif

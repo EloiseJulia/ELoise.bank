@@ -5,7 +5,7 @@ namespace MiniBanking
 {
 
     CheckingAccount::CheckingAccount(const std::string &accountID, const std::string &ownerName, double initialBalance)
-        : BankAccount(accountID, ownerName, initialBalance) // Call base class constructor
+        : BankAccount(accountID, ownerName, initialBalance)
     {
     }
 
@@ -40,4 +40,4 @@ namespace MiniBanking
         return decreaseBalance(amount);
     }
 
-} // namespace MiniBanking
+}

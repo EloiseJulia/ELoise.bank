@@ -1,7 +1,7 @@
 #include "../../include/core/SavingsAccount.h"
-#include "../../include/core/CheckingAccount.h" // Needed for dynamic_cast check
+#include "../../include/core/CheckingAccount.h"
 #include <string>
-#include <typeinfo> // For dynamic_cast
+#include <typeinfo>
 
 namespace MiniBanking
 {
@@ -38,13 +38,4 @@ namespace MiniBanking
         return false;
     }
 
-    // Optional: Explicit overrides for deposit/withdraw if you prefer clarity
-    // bool SavingsAccount::deposit(double amount) {
-    //     return false; // Cannot deposit into Savings account
-    // }
-    //
-    // bool SavingsAccount::withdraw(double amount) {
-    //     return false; // Cannot withdraw from Savings account
-    // }
-
-} // namespace MiniBanking
+}

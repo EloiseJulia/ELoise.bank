@@ -35,4 +35,4 @@ namespace MiniBanking
         checkingAccountID_ = id;
     }
 
-} // namespace MiniBanking
+}

@@ -13,13 +13,13 @@
 #include <memory>
 #include <random>
 #include <chrono>
-#include <thread>    // For std::this_thread::sleep_for (used in pause)
-#include <limits>    // For numeric_limits
-#include <sstream>   // For formatting output/IDs
-#include <iomanip>   // For formatting currency, IDs
-#include <algorithm> // For std::sort
-#include <fstream>   // Needed if implementing report file generation here
-#include <typeinfo>  // For dynamic_cast
+#include <thread>
+#include <limits>
+#include <sstream>
+#include <iomanip>
+#include <algorithm>
+#include <fstream>
+#include <typeinfo>
 
 namespace MiniBanking
 {
@@ -63,7 +63,7 @@ namespace MiniBanking
             default:
                 std::cout << "\nInvalid choice. Please try again.\n";
                 pause();
-                break; // Should not happen with promptForInt validation
+                break;
             }
             if (choice != 5)
             {
@@ -73,7 +73,6 @@ namespace MiniBanking
     }
 
     // --- UI Helper Implementations ---
-
     void BankSystem::displayMainMenu() const
     {
         std::cout << "===== Banking System =====\n";
@@ -96,7 +95,7 @@ namespace MiniBanking
         if (savings)
         {
             std::cout << "1. Savings Account: " << savings->getAccountID() << "\n";
-            std::cout << "   Balance:  ¥" << savings->getBalance() << "\n\n"; // Yen symbol UTF-8
+            std::cout << "   Balance:  ¥" << savings->getBalance() << "\n\n";
         }
         else
         {
@@ -161,15 +160,14 @@ namespace MiniBanking
     void BankSystem::pause() const
     {
         std::cout << "\nPress Enter to continue...";
-        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n'); // Clear potential leftover newline
-        std::cin.get();                                                     // Wait for Enter key
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        std::cin.get();
     }
 
     std::string BankSystem::promptForString(const std::string &prompt) const
     {
         std::string input;
         std::cout << prompt << " ";
-        // Handle potential leftover newline from previous >> input
         if (std::cin.peek() == '\n')
         {
             std::cin.ignore();
@@ -186,15 +184,15 @@ namespace MiniBanking
             std::cout << prompt << " ";
             std::cin >> value;
             if (std::cin.good() && value >= 0)
-            {                                                                       // Check if input is valid double and non-negative
-                std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n'); // Clear buffer
+            {
+                std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
                 return value;
             }
             else
             {
                 std::cout << "Invalid input. Please enter a non-negative number.\n";
-                std::cin.clear();                                                   // Clear error flags
-                std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n'); // Discard bad input
+                std::cin.clear();
+                std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
             }
         }
     }
@@ -208,21 +206,20 @@ namespace MiniBanking
             std::cin >> value;
             if (std::cin.good() && value >= minVal && value <= maxVal)
             {
-                std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n'); // Clear buffer
+                std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
                 return value;
             }
             else
             {
                 std::cout << "Invalid input. Please enter a number between "
                           << minVal << " and " << maxVal << ".\n";
-                std::cin.clear();                                                   // Clear error flags
-                std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n'); // Discard bad input
+                std::cin.clear();
+                std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
             }
         }
     }
 
     // --- Core Logic Helper Implementations ---
-
     Customer *BankSystem::findCustomerByName(const std::string &name)
     {
         auto it = customers_.find(name);
@@ -249,7 +246,7 @@ namespace MiniBanking
         auto it = accounts_.find(id);
         if (it != accounts_.end())
         {
-            return it->second.get(); // Return raw pointer from unique_ptr
+            return it->second.get();
         }
         return nullptr; // Not found
     }
@@ -386,7 +383,7 @@ namespace MiniBanking
             case 5:    // Return to main menu
                 break; // Exit loop
             default:
-                std::cout << "\nInvalid choice.\n"; // Should not happen
+                std::cout << "\nInvalid choice.\n";
                 pause();
                 break;
             }
@@ -404,32 +401,27 @@ namespace MiniBanking
             return;
         }
 
-        // --- 新增：计算 "Return" 选项的编号 ---
         int returnOptionNumber = 0;
         int optionCounter = 1;
         bool isChecking = dynamic_cast<CheckingAccount *>(account) != nullptr;
         if (isChecking)
         {
-            optionCounter += 2; // Deposit, Withdraw
+            optionCounter += 2;
         }
-        optionCounter += 3;                 // Transfer, History, Report
-        returnOptionNumber = optionCounter; // Return 是最后一个选项
-        // --- 计算结束 ---
+        optionCounter += 3;
+        returnOptionNumber = optionCounter;
 
         int accountChoice = 0;
-        int adjustedChoice = 0; // <--- 在 do 之前声明
+        int adjustedChoice = 0;
 
         do
         {
             clearScreen();
             displayAccountMenu(*account);
-            // 使用计算出的 returnOptionNumber 作为最大值
             accountChoice = promptForInt("Please choose:", 1, returnOptionNumber);
 
-            // --- 修改调整逻辑 ---
-            adjustedChoice = accountChoice; // 默认等于原始选择
+            adjustedChoice = accountChoice;
 
-            // 如果是 Savings 账户，需要映射选项编号到 switch case (3, 4, 5, 6)
             if (!isChecking)
             {
                 if (accountChoice == 1)
@@ -441,9 +433,8 @@ namespace MiniBanking
                 else if (accountChoice == 4)
                     adjustedChoice = 6; // Return   (Savings option 4 -> Logical action 6)
                 else
-                    adjustedChoice = -1; // 无效选项 (理论上不会出现)
+                    adjustedChoice = -1;
             }
-            // 对于 Checking 账户, adjustedChoice 就直接等于 accountChoice (1-6)
 
             switch (adjustedChoice)
             {
@@ -474,7 +465,7 @@ namespace MiniBanking
                 pause();
                 break;
             }
-            // 刷新账户指针（虽然这里可能不是必须的，但保持是个好习惯）
+
             account = findAccountByID(accountID);
             if (!account)
             {
@@ -554,14 +545,12 @@ namespace MiniBanking
         clearScreen();
         std::cout << "===== Transaction Reports =====\n";
 
-        // --- 替换掉原来的报告生成逻辑，只保留调用 ---
-        std::string generatedFilename = ReportGenerator::generateGlobalReport(transactions_); // <--- 调用 ReportGenerator，并获取返回的文件名
-        // --- 原来的报告生成逻辑结束 ---
+        std::string generatedFilename = ReportGenerator::generateGlobalReport(transactions_);
 
         std::cout << "\nSystem response:\n";
         if (!generatedFilename.empty())
-        {                                                                                      // 检查 ReportGenerator 是否成功
-            std::cout << "Report successfully generated as \"" << generatedFilename << "\"\n"; // <--- 使用返回的文件名
+        {
+            std::cout << "Report successfully generated as \"" << generatedFilename << "\"\n";
             std::cout << "All transactions have been saved in chronological order.\n";
         }
         else
@@ -569,7 +558,7 @@ namespace MiniBanking
             std::cout << "Error: Failed to generate global report file.\n";
         }
 
-        // pause(); // 保留原来的 pause() 如果需要
+        // pause();
     }
 
     // --- Sub-Menu Action Handlers ---
@@ -623,22 +612,20 @@ namespace MiniBanking
         clearScreen();
         std::cout << "===== Generate Customer Report for: " << customer.getName() << " =====\n";
 
-        // --- 用下面这几行替换掉原来所有的文件操作、过滤和排序逻辑 ---
-        std::string generatedFilename = ReportGenerator::generateCustomerReport(customer, transactions_); // <--- 调用 ReportGenerator
+        std::string generatedFilename = ReportGenerator::generateCustomerReport(customer, transactions_);
 
         if (!generatedFilename.empty())
         {
             std::cout << "\nSystem response:\n";
-            std::cout << "Report successfully generated as \"" << generatedFilename << "\"\n"; // <--- 使用返回的文件名
+            std::cout << "Report successfully generated as \"" << generatedFilename << "\"\n";
         }
         else
         {
             std::cout << "\nSystem response:\n";
             std::cout << "Error: Failed to generate customer report file.\n";
         }
-        // --- 替换结束 ---
 
-        // pause(); // 保留原来的 pause()
+        // pause();
     }
 
     void BankSystem::handleDeposit(BankAccount *account)
@@ -835,7 +822,6 @@ namespace MiniBanking
         clearScreen();
         std::cout << "===== Generate Account Report for: " << account.getAccountID() << " =====\n";
 
-        // --- 用下面这几行替换掉原来所有的文件操作、过滤和排序逻辑 ---
         std::string generatedFilename = ReportGenerator::generateAccountReport(account, transactions_); // <--- 调用 ReportGenerator
 
         if (!generatedFilename.empty())
@@ -848,9 +834,8 @@ namespace MiniBanking
             std::cout << "\nSystem response:\n";
             std::cout << "Error: Failed to generate account report file.\n";
         }
-        // --- 替换结束 ---
 
-        // pause(); // 保留原来的 pause()
+        // pause();
     }
 
-} // namespace MiniBanking
+}

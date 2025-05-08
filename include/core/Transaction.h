@@ -2,8 +2,8 @@
 #define TRANSACTION_H
 
 #include <string>
-#include <chrono> // For time points
-#include <ctime>  // For converting time_point for storage/display if needed
+#include <chrono>
+#include <ctime>
 
 namespace MiniBanking
 {
@@ -73,6 +73,6 @@ namespace MiniBanking
     // Helper function to convert TransactionType enum to string (useful for display/reports)
     std::string transactionTypeToString(TransactionType type);
 
-} // namespace MiniBanking
+}
 
-#endif // TRANSACTION_H
+#endif

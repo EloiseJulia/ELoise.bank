@@ -1,22 +1,21 @@
 #include "../../include/system/ReportGenerator.h"
-#include "../../include/core/Transaction.h" // Need full definition for filtering/sorting
-#include "../../include/core/Customer.h"    // Need full definition for customer info
-#include "../../include/core/BankAccount.h" // Need full definition for account info
-#include "../../include/system/Utils.h"     // For date formatting and filename sanitization
+#include "../../include/core/Transaction.h"
+#include "../../include/core/Customer.h"
+#include "../../include/core/BankAccount.h"
+#include "../../include/system/Utils.h"
 
 #include <vector>
 #include <string>
-#include <fstream>   // For std::ofstream
-#include <algorithm> // For std::sort, std::copy_if
-#include <iterator>  // For std::back_inserter
-#include <iostream>  // For potential error output (std::cerr)
-#include <iomanip>   // For report formatting (setprecision)
+#include <fstream>
+#include <algorithm>
+#include <iterator>
+#include <iostream>
+#include <iomanip>
 
 namespace MiniBanking
 {
 
     // --- Private Helper Implementation ---
-
     bool ReportGenerator::writeTransactionsToFile(const std::string &filename,
                                                   const std::string &reportTitle,
                                                   const std::vector<Transaction> &transactions)
@@ -158,8 +157,8 @@ namespace MiniBanking
         }
         else
         {
-            return ""; // Indicate failure
+            return "";
         }
     }
 
-} // namespace MiniBanking
+}

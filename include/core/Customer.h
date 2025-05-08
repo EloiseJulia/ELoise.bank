@@ -67,6 +67,6 @@ namespace MiniBanking
         void setCheckingAccountID(const std::string &id);
     };
 
-} // namespace MiniBanking
+}
 
-#endif // CUSTOMER_H
+#endif

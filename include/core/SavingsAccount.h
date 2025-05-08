@@ -1,11 +1,9 @@
 #ifndef SAVINGS_ACCOUNT_H
 #define SAVINGS_ACCOUNT_H
 
-#include "BankAccount.h" // Include the base class header
+#include "BankAccount.h"
 #include <string>
 
-// Forward declaration to avoid circular dependency if CheckingAccount needs SavingsAccount later
-// and for use in dynamic_cast check in SavingsAccount::canTransferTo
 namespace MiniBanking
 {
     class CheckingAccount;
@@ -66,6 +64,6 @@ namespace MiniBanking
         SavingsAccount &operator=(SavingsAccount &&) = default;
     };
 
-} // namespace MiniBanking
+}
 
-#endif // SAVINGS_ACCOUNT_H
+#endif

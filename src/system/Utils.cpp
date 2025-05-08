@@ -1,16 +1,14 @@
 #include "../../include/system/Utils.h"
-#include <algorithm> // For std::replace
+#include <algorithm>
 
 namespace MiniBanking
 {
-
     // Helper function to get the current local time structure
     static std::tm getCurrentLocalTime()
     {
         auto now = std::chrono::system_clock::now();
         auto in_time_t = std::chrono::system_clock::to_time_t(now);
         // Use localtime_s on Windows, localtime_r on POSIX for thread safety
-        // For simplicity here, using standard localtime (might not be thread-safe)
         std::tm timeinfo = *std::localtime(&in_time_t);
         return timeinfo;
     }
@@ -36,10 +34,7 @@ namespace MiniBanking
         std::string sanitized = input;
         // Replace spaces with underscores
         std::replace(sanitized.begin(), sanitized.end(), ' ', '_');
-        // Add more rules here if needed (e.g., remove other invalid characters)
-        // For example, removing path separators:
-        // sanitized.erase(std::remove(sanitized.begin(), sanitized.end(), '/'), sanitized.end());
-        // sanitized.erase(std::remove(sanitized.begin(), sanitized.end(), '\\'), sanitized.end());
+
         return sanitized;
     }
 
@@ -52,4 +47,4 @@ namespace MiniBanking
         return ss.str();
     }
 
-} // namespace MiniBanking
+}

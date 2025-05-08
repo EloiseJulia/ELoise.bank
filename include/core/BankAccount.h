@@ -2,7 +2,7 @@
 #define BANK_ACCOUNT_H
 
 #include <string>
-#include <stdexcept> // For potential exceptions like std::logic_error
+#include <stdexcept>
 
 namespace MiniBanking
 {
@@ -109,6 +109,6 @@ namespace MiniBanking
         BankAccount &operator=(BankAccount &&) = default;
     };
 
-} // namespace MiniBanking
+}
 
-#endif // BANK_ACCOUNT_H
+#endif
